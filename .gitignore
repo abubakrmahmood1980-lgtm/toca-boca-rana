@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-win/
+releases/
+Photo/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+scratch_previews/
+*.log
+.DS_Store

@@ -1,0 +1,57 @@
+{
+  "name": "toca-boca-rana",
+  "version": "1.0.0",
+  "description": "Toca Boca Rana - Offline Interactive Play World for Windows, Android, and iOS",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "electron .",
+    "build:win": "vite build && electron-builder --win --dir",
+    "build:win-exe": "vite build && electron-builder --win nsis portable",
+    "cap:sync": "vite build && npx cap sync"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/cli": "^7.2.0",
+    "@capacitor/core": "^7.2.0",
+    "@capacitor/ios": "^7.2.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  },
+  "build": {
+    "appId": "com.tocabocarana.world",
+    "productName": "Toca Boca Rana",
+    "directories": {
+      "output": "dist-win",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Toca Boca Rana"
+    }
+  }
+}
